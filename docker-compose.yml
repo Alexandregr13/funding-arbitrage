@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  # Hummingbot trading bot
+  hummingbot:
+    image: hummingbot/hummingbot:latest
+    container_name: hummingbot
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      - CONFIG_PASSWORD=${HUMMINGBOT_PASSWORD:-changeme}
+    volumes:
+      - ./hummingbot/conf:/home/hummingbot/conf
+      - ./hummingbot/logs:/home/hummingbot/logs
+      - ./hummingbot/data:/home/hummingbot/data
+      - ./hummingbot/scripts:/home/hummingbot/scripts
+      - ./hummingbot/certs:/home/hummingbot/certs
+
+  # Funding rate arbitrage monitor
+  funding-monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile.funding
+    container_name: funding-monitor
+    restart: unless-stopped
+    environment:
+      - COINGLASS_API_KEY=${COINGLASS_API_KEY}
+      - COINALYZE_API_KEY=${COINALYZE_API_KEY}
+    volumes:
+      - ./logs:/app/logs
