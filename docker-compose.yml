@@ -1,23 +1,7 @@
-version: "3.8"
-
 services:
-  # Hummingbot trading bot
-  hummingbot:
-    image: hummingbot/hummingbot:latest
-    container_name: hummingbot
-    restart: unless-stopped
-    stdin_open: true
-    tty: true
-    environment:
-      - CONFIG_PASSWORD=${HUMMINGBOT_PASSWORD:-changeme}
-    volumes:
-      - ./hummingbot/conf:/home/hummingbot/conf
-      - ./hummingbot/logs:/home/hummingbot/logs
-      - ./hummingbot/data:/home/hummingbot/data
-      - ./hummingbot/scripts:/home/hummingbot/scripts
-      - ./hummingbot/certs:/home/hummingbot/certs
-
   # Funding rate arbitrage monitor
+  # Hummingbot is installed separately via its official repo:
+  # https://github.com/hummingbot/hummingbot
   funding-monitor:
     build:
       context: .
